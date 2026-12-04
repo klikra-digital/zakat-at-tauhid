@@ -1,10 +1,14 @@
-
 name: Perbarui harga emas
 
 on:
   schedule:
     - cron: '0 1 * * *'
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/update-harga.mjs'
 
 permissions:
   contents: write
@@ -49,7 +53,7 @@ jobs:
             if (!p.tanggal || !p.sumber || !p.updated_at) throw new Error('Metadata tidak lengkap');
             if (p.updated_at === process.env.PREVIOUS_UPDATED_AT) throw new Error('Harga tidak diperbarui');
             if (Math.abs(Date.now() - Date.parse(p.updated_at)) > 600000) throw new Error('Timestamp tidak terbaru');
-            if (p.sumber.includes('Nilai awal')) throw new Error('Masih menggunakan nilai awal');
+            if (!p.sumber.startsWith('ANTAM Logam Mulia')) throw new Error('Sumber bukan harga Antam Indonesia');
             console.log('VERIFIED:', p.harga_emas, p.sumber, p.updated_at);
           "
 
@@ -58,5 +62,5 @@ jobs:
           git config user.name "harga-bot"
           git config user.email "harga-bot@users.noreply.github.com"
           git add harga.json
-          git commit -m "Perbarui harga emas"
+          git commit -m "Perbarui harga emas Antam Indonesia"
           git push origin HEAD:${GITHUB_REF_NAME}
