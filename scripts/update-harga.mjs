@@ -47,6 +47,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
     ...old,
     harga_emas:res.value,
     tanggal:res.date,
+    source_updated_at:res.sourceUpdatedAt,
     sumber:'ANTAM Logam Mulia — harga dasar 1 gram; data Momen Emas (scrape logammulia.com)',
     updated_at:new Date().toISOString()
   };
