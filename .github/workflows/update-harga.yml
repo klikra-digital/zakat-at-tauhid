@@ -30,6 +30,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Pasang browser scraper
+        run: npm install --no-save puppeteer puppeteer-extra puppeteer-extra-plugin-stealth
+
       - name: Catat metadata sebelumnya
         id: before
         run: |
