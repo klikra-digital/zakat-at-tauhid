@@ -1,7 +1,8 @@
 {
- "harga_emas": 2203000,
+ "harga_emas": 2525000,
  "harga_beras": 10000,
  "tanggal": "2026-12-04",
- "sumber": "Harga spot internasional x kurs USD/IDR (cadangan, bukan harga Antam)",
- "updated_at": "2026-12-04T15:29:31.721Z"
+ "sumber": "ANTAM Logam Mulia — harga dasar 1 gram; data Momen Emas (scrape logammulia.com)",
+ "updated_at": "2026-12-04T15:45:03.321Z",
+ "source_updated_at": "2026-12-04T08:46:00+07:00"
 }
