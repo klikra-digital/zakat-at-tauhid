@@ -3,6 +3,7 @@
 // Jalankan: node scripts/update-harga.mjs (Node 18+, tanpa dependensi)
 // Opsi: ANTAM_URL=... untuk mengganti alamat halaman sumber.
 // Harga beras tidak disentuh (ubah manual di harga.json bila perlu).
+// Trigger workflow otomatis saat parser sumber resmi diperbarui.
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 
