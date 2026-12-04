@@ -1,62 +1,70 @@
-// Memperbarui harga emas ANTAM LM 1 gram dari situs resmi Logam Mulia.
-// Jika sumber resmi tidak bisa dibaca, workflow gagal dan harga lama tetap dipakai.
-// Jalankan: node scripts/update-harga.mjs (Node 18+, tanpa dependensi)
-// Opsi: ANTAM_URL=... untuk mengganti alamat halaman sumber.
-// Harga beras tidak disentuh (ubah manual di harga.json bila perlu).
-// Parser menggunakan baris tabel 1 gram dan tidak memakai harga spot dunia.
+// Harga jual emas batangan ANTAM LM per gram dari endpoint data resmi Logam Mulia.
+// Situs resmi memakai CSRF token; browser headless mengambil token lalu memanggil endpoint JSON resmi.
+// Jika sumber resmi gagal, workflow berhenti dan harga lama tetap dipertahankan.
+// Harga beras tidak disentuh.
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+
+const require=createRequire(import.meta.url);
+const puppeteer=require('puppeteer-extra');
+const StealthPlugin=require('puppeteer-extra-plugin-stealth');
+puppeteer.use(StealthPlugin());
 
 const FILE=new URL('../harga.json',import.meta.url);
-const URL_ANTAM=process.env.ANTAM_URL||'https://www.logammulia.com/id/harga-emas-hari-ini';
-const UA={'user-agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36','accept-language':'id-ID,id;q=0.9,en;q=0.8'};
-const get=async(u,t=25000)=>{const r=await fetch(u,{headers:UA,signal:AbortSignal.timeout(t)});if(!r.ok)throw new Error('Sumber resmi HTTP '+r.status);return r};
+const HOME='https://www.logammulia.com/id';
+const API='https://www.logammulia.com/data-base-price/gold_eai/sell';
 
-const clean=s=>s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi,' ')
- .replace(/<[^>]+>/g,' ').replace(/&nbsp;|&#160;/gi,' ')
- .replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+async function fetchAntamPrice(){
+  const browser=await puppeteer.launch({headless:true,args:['--no-sandbox','--disable-setuid-sandbox']});
+  try{
+    const page=await browser.newPage();
+    await page.setUserAgent('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36');
+    await page.goto(HOME,{waitUntil:'domcontentloaded',timeout:60000});
+    await page.waitForSelector('input[name="_token"]',{timeout:30000});
+    const token=await page.$eval('input[name="_token"]',el=>el.value);
+    if(!token)throw new Error('CSRF token kosong');
 
-const parsePrice=s=>{
- const m=s.match(/(?:Rp\s*)?(\d{1,3}(?:[.,]\d{3}){1,2})(?!\d)/);
- if(!m)return null;
- const n=Number(m[1].replace(/[.,]/g,''));
- return n>=500000&&n<=20000000?n:null;
-};
+    const payload=await page.evaluate(async ({api,token})=>{
+      const url=api+'?_token='+encodeURIComponent(token)+'&transition=1';
+      const response=await fetch(url,{headers:{'Accept':'application/json','X-Requested-With':'XMLHttpRequest'}});
+      if(!response.ok)throw new Error('Endpoint harga resmi HTTP '+response.status);
+      return await response.json();
+    },{api:API,token});
 
-export function parseAntam(html){
- const rows=[...html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(x=>clean(x[1]));
- for(const row of rows){
-   if(/\b1\s*(?:gr|gram)\b/i.test(row)&&!/gift series|batik|liontin/i.test(row)){
-     const price=parsePrice(row);
-     if(price)return price;
-   }
- }
- const text=clean(html);
- const re=/(?:^|\s)1(?:[.,]0+)?\s*(?:gr|gram)\b/gi;
- let m;
- while((m=re.exec(text))){
-   const tail=text.slice(re.lastIndex,re.lastIndex+240);
-   if(/gift series|batik|liontin/i.test(tail.slice(0,80)))continue;
-   const price=parsePrice(tail);
-   if(price)return price;
- }
- throw new Error('Harga Antam 1 gram tidak ditemukan pada halaman resmi');
+    if(!Array.isArray(payload)||payload.length===0)throw new Error('Respons endpoint harga resmi bukan array data');
+    const rows=payload.filter(x=>Array.isArray(x)&&x.length>=2&&Number.isFinite(Number(x[0]))&&Number.isFinite(Number(x[1])));
+    if(!rows.length)throw new Error('Data harga resmi kosong/tidak valid');
+    rows.sort((a,b)=>Number(a[0])-Number(b[0]));
+    const latest=rows[rows.length-1];
+    const timestamp=Number(latest[0]);
+    const value=Math.round(Number(latest[1]));
+    const age=Date.now()-timestamp;
+    if(value<500000||value>20000000)throw new Error('Harga resmi di luar rentang wajar: '+value);
+    if(age < -86400000 || age > 7*86400000)throw new Error('Data harga resmi kedaluwarsa atau tanggal tidak valid');
+    return {value,timestamp,rows:rows.length};
+  } finally {
+    await browser.close();
+  }
 }
 
-const antam=async()=>{
- const html=await (await get(URL_ANTAM)).text();
- const value=parseAntam(html);
- return {value,source:'ANTAM Logam Mulia — harga dasar emas batangan reguler 1 gram (Indonesia)'};
-};
-
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
- const res=await antam();
- const old=JSON.parse(await readFile(FILE,'utf8'));
- if(old.harga_emas&&Math.abs(res.value/old.harga_emas-1)>0.25){
-   throw new Error('Perubahan harga >25% ditolak untuk pemeriksaan: '+old.harga_emas+' -> '+res.value);
- }
- const now=new Date();
- const out={...old,harga_emas:res.value,tanggal:now.toISOString().slice(0,10),sumber:res.source,updated_at:now.toISOString()};
- await writeFile(FILE,JSON.stringify(out,null,1)+'\n');
- console.log('Sumber:',res.source,'\nHarga dasar ANTAM 1 gram (IDR):',res.value);
+  const res=await fetchAntamPrice();
+  const old=JSON.parse(await readFile(FILE,'utf8'));
+  if(old.harga_emas&&Math.abs(res.value/old.harga_emas-1)>0.25){
+    throw new Error('Perubahan harga >25% ditolak untuk pemeriksaan: '+old.harga_emas+' -> '+res.value);
+  }
+  const now=new Date();
+  const out={
+    ...old,
+    harga_emas:res.value,
+    tanggal:new Date(res.timestamp).toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'}),
+    sumber:'ANTAM Logam Mulia — harga jual emas batangan 1 gram (endpoint resmi)',
+    updated_at:now.toISOString()
+  };
+  await writeFile(FILE,JSON.stringify(out,null,1)+'\\n');
+  console.log('ANTAM OFFICIAL DATA VERIFIED');
+  console.log('Harga jual 1 gram (IDR):',res.value);
+  console.log('Timestamp data:',new Date(res.timestamp).toISOString());
+  console.log('Jumlah titik data:',res.rows);
 }
