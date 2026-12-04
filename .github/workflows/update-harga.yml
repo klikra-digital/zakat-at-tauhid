@@ -1,0 +1,62 @@
+
+name: Perbarui harga emas
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-harga-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ambil repository
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Catat metadata sebelumnya
+        id: before
+        run: |
+          node --input-type=module -e "
+            import fs from 'node:fs';
+            const p = JSON.parse(fs.readFileSync('harga.json', 'utf8'));
+            console.log('previous=' + (p.updated_at || 'none'));
+          " >> "$GITHUB_OUTPUT"
+
+      - name: Perbarui harga emas
+        run: node scripts/update-harga.mjs
+
+      - name: Verifikasi harga.json
+        env:
+          PREVIOUS_UPDATED_AT: ${{ steps.before.outputs.previous }}
+        run: |
+          node --input-type=module -e "
+            import fs from 'node:fs';
+            const p = JSON.parse(fs.readFileSync('harga.json', 'utf8'));
+            if (!(Number(p.harga_emas) > 0)) throw new Error('Harga tidak valid');
+            if (!p.tanggal || !p.sumber || !p.updated_at) throw new Error('Metadata tidak lengkap');
+            if (p.updated_at === process.env.PREVIOUS_UPDATED_AT) throw new Error('Harga tidak diperbarui');
+            if (Math.abs(Date.now() - Date.parse(p.updated_at)) > 600000) throw new Error('Timestamp tidak terbaru');
+            if (p.sumber.includes('Nilai awal')) throw new Error('Masih menggunakan nilai awal');
+            console.log('VERIFIED:', p.harga_emas, p.sumber, p.updated_at);
+          "
+
+      - name: Commit dan push harga.json
+        run: |
+          git config user.name "harga-bot"
+          git config user.email "harga-bot@users.noreply.github.com"
+          git add harga.json
+          git commit -m "Perbarui harga emas"
+          git push origin HEAD:${GITHUB_REF_NAME}
