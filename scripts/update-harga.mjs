@@ -1,4 +1,5 @@
 // Harga jual emas batangan ANTAM LM per gram dari endpoint data resmi Logam Mulia.
+// Smoke test otomatis dijalankan setiap perubahan parser.
 // Situs resmi memakai CSRF token; browser headless mengambil token lalu memanggil endpoint JSON resmi.
 // Jika sumber resmi gagal, workflow berhenti dan harga lama tetap dipertahankan.
 // Harga beras tidak disentuh.
