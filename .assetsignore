@@ -1,0 +1,6 @@
+.git/
+.github/
+scripts/
+CHANGELOG-V19.txt
+wrangler.jsonc
+.assetsignore
