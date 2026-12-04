@@ -2,7 +2,7 @@ name: Perbarui harga emas
 
 on:
   schedule:
-    - cron: '0 1 * * *'
+    - cron: '30 2 * * *'
   workflow_dispatch:
   push:
     branches:
@@ -30,9 +30,6 @@ jobs:
         with:
           node-version: 20
 
-      - name: Pasang browser scraper
-        run: npm install --no-save puppeteer puppeteer-extra puppeteer-extra-plugin-stealth
-
       - name: Catat metadata sebelumnya
         id: before
         run: |
@@ -56,7 +53,8 @@ jobs:
             if (!p.tanggal || !p.sumber || !p.updated_at) throw new Error('Metadata tidak lengkap');
             if (p.updated_at === process.env.PREVIOUS_UPDATED_AT) throw new Error('Harga tidak diperbarui');
             if (Math.abs(Date.now() - Date.parse(p.updated_at)) > 600000) throw new Error('Timestamp tidak terbaru');
-            if (!p.sumber.startsWith('ANTAM Logam Mulia')) throw new Error('Sumber bukan harga Antam Indonesia');
+            if (!p.sumber.startsWith('ANTAM Logam Mulia') || !p.sumber.includes('Momen Emas')) throw new Error('Sumber Antam/Momen Emas tidak valid');
+            if (!p.source_updated_at || Date.now() - Date.parse(p.source_updated_at) > 36 * 60 * 60 * 1000) throw new Error('Data sumber Antam kedaluwarsa');
             console.log('VERIFIED:', p.harga_emas, p.sumber, p.updated_at);
           "
 
