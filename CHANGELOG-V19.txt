@@ -1,0 +1,11 @@
+ZAKAT AT-TAUHID V19
+
+Perubahan dari V18:
+1. Menambahkan penanda versi aplikasi 19.0 pada metadata HTML.
+2. Menaikkan cache Service Worker dari zakat-v5 ke zakat-v6 agar aset versi baru dimuat.
+3. Memperpendek catatan Faraid sesuai arahan dan menampilkannya pada hasil kalkulator Faraid.
+4. Memperkuat GitHub Actions: verifikasi perubahan timestamp dan metadata harga.json sebelum commit/push; workflow gagal jika harga tidak benar-benar diperbarui.
+5. Push workflow diarahkan secara eksplisit ke branch yang menjalankan workflow.
+
+Tidak ada perubahan pada identitas visual, lima kategori zakat, isi 12 bab Pusat Ilmu Faraid, rumus kalkulator, atau konfigurasi pembayaran.
+Harga beras tetap manual. Pembaruan otomatis saat ini hanya untuk harga emas; sumber spot adalah cadangan jika sumber Antam gagal.
