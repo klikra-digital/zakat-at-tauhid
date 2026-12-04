@@ -1,4 +1,5 @@
 // Harga jual Antam Logam Mulia 1 gram dari data harian Momen Emas.
+// Push menggunakan rebase agar aman dari commit deployment yang berjalan bersamaan.
 // Momen Emas mengarsipkan data hasil scrape logammulia.com dan mencantumkan waktu sumber.
 // Jika data hari ini tidak tersedia/tidak segar, proses gagal dan harga lama dipertahankan.
 import {readFile,writeFile} from 'node:fs/promises';
