@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "id.masjidattauhid.zakat",
+      "sha256_cert_fingerprints": [
+        "60:B6:25:DA:96:C0:E6:92:91:95:E3:83:71:93:C3:06:43:89:4A:89:06:DD:82:9F:B7:30:FE:3C:D2:AE:BD:33"
+      ]
+    }
+  }
+]
