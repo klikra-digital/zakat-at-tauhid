@@ -1,8 +1,8 @@
 {
- "harga_emas": 2540000,
+ "harga_emas": 2550000,
  "harga_beras": 10000,
- "tanggal": "2026-12-06",
+ "tanggal": "2026-12-07",
  "sumber": "ANTAM Logam Mulia — harga dasar 1 gram; data Momen Emas (scrape logammulia.com)",
- "updated_at": "2026-12-06T10:44:42.535Z",
- "source_updated_at": "2026-12-06T07:43:00+07:00"
+ "updated_at": "2026-12-07T11:57:05.518Z",
+ "source_updated_at": "2026-12-07T08:45:00+07:00"
 }
