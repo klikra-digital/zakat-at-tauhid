@@ -103,20 +103,7 @@ details.nt .btn{margin-top:8px}
 .anv{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
 .anv button{min-height:40px;border:0;background:none;color:var(--mu);font:inherit;font-size:.85rem;cursor:pointer;padding:0 6px}
 .mg .tl:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
-.fdg{margin:16px 0 4px;font-weight:700;color:var(--pr);font-size:.92rem}
-.fdr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}
-.fdr span{flex:1;min-width:0;font-size:.93rem;line-height:1.3}
-.fdr button{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--pr);font-size:1.25rem;cursor:pointer;margin:0;padding:0;line-height:1}
-.fdr button:disabled{opacity:.35;cursor:default}
-.fdr output{width:30px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
-.fdr.on span{font-weight:600}
-#fdF details{margin-top:12px}#fdF summary{cursor:pointer;color:var(--pr);font-weight:700;font-size:.92rem;min-height:36px;padding:6px 0}
-.fdo{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:10px;background:var(--in)}
-.fdo .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.fdo .t b{font-size:.98rem}
-.fdo .fx{font-weight:800;color:var(--pr);font-size:1.15rem;white-space:nowrap}
-.fdo .rp{font-size:.9rem;margin-top:2px}.fdo small{display:block;color:var(--mu);font-size:.8rem;line-height:1.4;margin-top:4px}
-.fdk{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--ac);font-size:.88rem;line-height:1.45}
-.fdb{margin:6px 0;font-size:.86rem;color:var(--mu);line-height:1.4}.fdb b{color:var(--tx)}
+
 .bkw{position:sticky;top:0;z-index:30;padding:6px 0 8px;margin-bottom:6px;background:var(--bg)}
 .bk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--pr);font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation}
 .bk:active{background:var(--ac)}
@@ -306,7 +293,7 @@ nav button:active svg,nav button.on svg{animation:nk .45s ease both}
 <button type="button" class="tl" data-go="jadwal"><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>Jadwal Jum’at</b><small>Khatib, imsakiyah, bulanan</small></button>
 <button type="button" class="tl" data-go="quran"><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M5 16a4 4 0 0 1 4-4h9"/></svg></span><b>Al-Qur’an</b><small>Baca surah dan terjemah</small></button>
 <button type="button" class="tl" data-go="pelajari"><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><b>Pelajari zakat</b><small>Jenis, penerima, tanya jawab</small></button>
-<button type="button" class="tl" data-go="faraid"><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/></svg></span><b>Hitung waris</b><small>Pembagian faraid, kalkulator</small></button>
+
 </div>
 <div class="c"><h2>Transparansi zakat</h2><div id="trb" class="note">Laporan penerimaan dan penyaluran akan dipublikasikan oleh panitia.</div></div>
 <div class="c"><h2>Pengingat zakat fitrah</h2><label>Tanggal pengingat</label><input type="date" id="icd" value="2027-03-07">
@@ -436,29 +423,6 @@ nav button:active svg,nav button.on svg{animation:nk .45s ease both}
 <details><summary>Apa bedanya zakat dengan infak?</summary><p class="note">Zakat wajib dan ada ketentuannya. Infak dan shadaqah bersifat sunnah dan tanpa batas.</p></details>
 <details><summary>Hitungan saya ragu, bagaimana?</summary><p class="note">Tanyakan langsung kepada panitia lewat WhatsApp dari menu Bayar.</p></details>
 <p class="note">Ringkasan umum. Untuk kasus khusus, tanyakan kepada ustadz atau panitia.</p></div>
-</section>
-<section id="faraid" hidden>
-<div class="c"><h2>Hitung waris (faraid)</h2>
-<p class="note" style="margin:0">Alat bantu hitung pembagian warisan menurut kaidah faraid klasik. Hasilnya bukan fatwa; untuk perkara nyata, konsultasikan dengan ustadz atau Pengadilan Agama.</p>
-<button type="button" class="btn sc" data-go="ilmu">Pelajari ilmu faraid</button></div>
-<div class="c"><h2>1. Harta peninggalan</h2>
-<label for="fdH">Total harta (Rp)</label><input id="fdH" type="number" inputmode="numeric" min="0" placeholder="0">
-<label for="fdU">Hutang yang harus dilunasi (Rp)</label><input id="fdU" type="number" inputmode="numeric" min="0" placeholder="0">
-<label for="fdB">Biaya pengurusan jenazah (Rp)</label><input id="fdB" type="number" inputmode="numeric" min="0" placeholder="0">
-<label for="fdW">Wasiat untuk bukan ahli waris (Rp, maksimal 1/3)</label><input id="fdW" type="number" inputmode="numeric" min="0" placeholder="0">
-<p class="note" id="fdN" style="margin:8px 0 0"></p></div>
-<div class="c"><h2>2. Ahli waris yang masih hidup</h2>
-<label>Yang meninggal</label>
-<div class="seg" id="fdG"><button type="button" data-g="m" class="on">Laki-laki</button><button type="button" data-g="f">Perempuan</button></div>
-<div id="fdF"></div>
-<button class="btn" id="fdGo" type="button">Hitung pembagian</button>
-<button class="btn sc" id="fdRs" type="button">Kosongkan</button></div>
-<div class="c" id="fdOut" hidden></div>
-<p class="fn">Hanya sebagai pengantar. Untuk memastikan kebenarannya, tetap konsultasikan dengan ahli faraid.</p>
-</section>
-<section id="ilmu" hidden>
-<div id="fToc"></div>
-<div id="fCh" hidden></div>
 </section>
 <section id="quran" hidden>
 <div class="c" id="ql"><h2>Al-Qur’an</h2>
@@ -616,7 +580,7 @@ $('bt').innerHTML=h+'</tbody>'}
 $('bm').onchange=renderMo;$('by').onchange=renderMo;$('rs').onchange=renderIm;
 renderKh();renderIm();renderMo();
 
-function go(t){const nv={beranda:'beranda',hitung:'zakat',jbayar:'zakat'}[t]||'lainnya';document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===nv));['beranda','hitung','jbayar','lainnya','shalat','jadwal','pelajari','quran','faraid','ilmu'].forEach(k=>$(k).hidden=k!==t);window.scrollTo(0,0)}
+function go(t){const nv={beranda:'beranda',hitung:'zakat',jbayar:'zakat'}[t]||'lainnya';document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===nv));['beranda','hitung','jbayar','lainnya','shalat','jadwal','pelajari','quran'].forEach(k=>$(k).hidden=k!==t);window.scrollTo(0,0)}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 function nextJ(){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),r=kAll().find(r=>r.dt>=t0);return r?{dt:r.dt,x:r.n}:null}
 function renderBr(){const n=new Date(),hr=n.getHours();$('hgr').textContent=hr<11?'Selamat pagi':hr<15?'Selamat siang':hr<18?'Selamat sore':'Selamat malam';
@@ -729,215 +693,9 @@ function set(i){k=(i+D.length)%D.length;bs.forEach((b,j)=>{b.classList.toggle('o
 $('an').textContent=D[k][0];$('ad').textContent=D[k][1];$('ap').textContent='\u2039 '+D[(k+D.length-1)%D.length][0];$('ax').textContent=D[(k+1)%D.length][0]+' \u203a'}
 bs.forEach((b,j)=>b.onclick=()=>set(j));$('ap').onclick=()=>set(k-1);$('ax').onclick=()=>set(k+1);set(0)})();
 
-const FARAID=(function(){
-/* === Mesin Faraid (kaidah klasik jumhur/Syafi'i) === */
-const gcdF=(a,b)=>b?gcdF(b,a%b):Math.abs(a);
-class FR{constructor(n,d=1){if(d<0){n=-n;d=-d}const g=gcdF(n,d)||1;this.n=n/g;this.d=d/g}
- add(o){return new FR(this.n*o.d+o.n*this.d,this.d*o.d)}
- sub(o){return new FR(this.n*o.d-o.n*this.d,this.d*o.d)}
- mul(o){return new FR(this.n*o.n,this.d*o.d)}
- div(o){return new FR(this.n*o.d,this.d*o.n)}
- cmp(o){return this.n*o.d-o.n*this.d}
- get v(){return this.n/this.d}
- toString(){return this.d===1?String(this.n):this.n+'/'+this.d}}
-const fr=(n,d=1)=>new FR(n,d),Z0=fr(0);
-
-const FARAID_NAMA={husband:'Suami',wife:'Istri',son:'Anak laki-laki',dau:'Anak perempuan',gson:'Cucu laki-laki (dari anak laki-laki)',gdau:'Cucu perempuan (dari anak laki-laki)',
- father:'Ayah',mother:'Ibu',gfather:'Kakek (ayah dari ayah)',gmother_m:'Nenek (ibu dari ibu)',gmother_f:'Nenek (ibu dari ayah)',
- fbro:'Saudara laki-laki sekandung',fsis:'Saudari sekandung',pbro:'Saudara laki-laki seayah',psis:'Saudari seayah',mbro:'Saudara laki-laki seibu',msis:'Saudari seibu',
- fbro_son:'Anak laki-laki dari saudara sekandung',pbro_son:'Anak laki-laki dari saudara seayah',funcle:'Paman sekandung (saudara ayah)',puncle:'Paman seayah',
- fcousin:'Anak laki-laki paman sekandung',pcousin:'Anak laki-laki paman seayah'};
-const FARAID_URUT=Object.keys(FARAID_NAMA);
-
-function faraid(h){
- const g=k=>Math.max(0,Math.floor(+h[k]||0));
- let husband=g('husband'),wife=g('wife');if(husband>0)wife=0;husband=Math.min(husband,1);wife=Math.min(wife,4);
- const son=g('son'),dau=g('dau'),gson=g('gson'),gdau=g('gdau');
- const father=Math.min(g('father'),1),mother=Math.min(g('mother'),1),gfa=Math.min(g('gfather'),1),gmm=Math.min(g('gmother_m'),1),gmf=Math.min(g('gmother_f'),1);
- const fbro=g('fbro'),fsis=g('fsis'),pbro=g('pbro'),psis=g('psis'),mbro=g('mbro'),msis=g('msis');
- const cnt={husband,wife,son,dau,gson,gdau,father,mother,gfather:gfa,gmother_m:gmm,gmother_f:gmf,fbro,fsis,pbro,psis,mbro,msis,
-  fbro_son:g('fbro_son'),pbro_son:g('pbro_son'),funcle:g('funcle'),puncle:g('puncle'),fcousin:g('fcousin'),pcousin:g('pcousin')};
- const maleDesc=son>0||gson>0,femaleDesc=dau>0||gdau>0,desc=maleDesc||femaleDesc;
- const sibTotal=fbro+fsis+pbro+psis+mbro+msis;
- const why={};const B=[];const notes=[];
- const sh={};const fardKeys=new Set();
- const add=(k,f,w,isFard)=>{if(!sh[k])sh[k]=Z0;sh[k]=sh[k].add(f);if(w){(why[k]=why[k]||[]).push(w)}if(isFard)fardKeys.add(k)};
- const blk=(k,w)=>{if(cnt[k]>0)B.push({k,w})};
-
- // ---- Penghalang (hajb)
- const aGson=son===0?gson:0;
- const aGdau=(son===0&&(dau<2||aGson>0))?gdau:0;
- const aGf=father===0?gfa:0;
- const aGmm=mother===0?gmm:0;
- const aGmf=(father===0&&mother===0)?gmf:0;
- const sibBlk=maleDesc||father>0;
- const aFbro=sibBlk?0:fbro,aFsis=sibBlk?0:fsis;
- const fsisMG=aFsis>0&&aFbro===0&&femaleDesc&&!maleDesc;
- const aPbro=(sibBlk||aFbro>0||fsisMG)?0:pbro;
- const aPsis=(sibBlk||aFbro>0||fsisMG||(aFsis>=2&&aPbro===0))?0:psis;
- const psisMG=aPsis>0&&aFsis===0&&aFbro===0&&aPbro===0&&femaleDesc;
- const mBlk=desc||father>0||aGf>0;
- const aMbro=mBlk?0:mbro,aMsis=mBlk?0:msis;
- const act={gson:aGson,gdau:aGdau,gfather:aGf,gmother_m:aGmm,gmother_f:aGmf,fbro:aFbro,fsis:aFsis,pbro:aPbro,psis:aPsis,mbro:aMbro,msis:aMsis};
- const rsn={gson:'terhalang anak laki-laki',gdau:son>0?'terhalang anak laki-laki':'terhalang dua anak perempuan atau lebih (tanpa cucu laki-laki sederajat)',
-  gfather:'terhalang ayah',gmother_m:'terhalang ibu',gmother_f:father>0?'terhalang ayah':'terhalang ibu',
-  fbro:'terhalang anak/cucu laki-laki atau ayah',fsis:'terhalang anak/cucu laki-laki atau ayah',
-  pbro:'terhalang anak/cucu laki-laki, ayah, saudara sekandung, atau saudari sekandung yang menjadi ashabah',
-  psis:'terhalang anak/cucu laki-laki, ayah, saudara sekandung, atau dua saudari sekandung atau lebih',
-  mbro:'terhalang keturunan, ayah, atau kakek',msis:'terhalang keturunan, ayah, atau kakek'};
- for(const k of Object.keys(act))if(cnt[k]>0&&act[k]===0)B.push({k,w:rsn[k]});
-
- // ---- Bagian pasti (furudh)
- let spShare=Z0;
- if(husband>0){spShare=desc?fr(1,4):fr(1,2);add('husband',spShare,desc?'1/4 karena ada keturunan':'1/2 karena tidak ada keturunan',1)}
- if(wife>0){spShare=desc?fr(1,8):fr(1,4);add('wife',spShare,(desc?'1/8 karena ada keturunan':'1/4 karena tidak ada keturunan')+(wife>1?', dibagi rata untuk '+wife+' istri':''),1)}
- if(mother>0){let f,w;
-  if(desc){f=fr(1,6);w='1/6 karena ada keturunan'}
-  else if(sibTotal>=2){f=fr(1,6);w='1/6 karena ada dua saudara atau lebih'}
-  else if(father>0&&spShare.n>0){f=fr(1).sub(spShare).div(fr(3));w='1/3 dari sisa setelah bagian pasangan (kasus Umariyyatain: bersama ayah dan pasangan)'}
-  else{f=fr(1,3);w='1/3 karena tidak ada keturunan dan tidak ada dua saudara'}
-  add('mother',f,w,1)}
- const ng=(aGmm?1:0)+(aGmf?1:0);
- if(ng){if(aGmm)add('gmother_m',fr(1,6*ng),ng>1?'1/6 dibagi rata dua nenek':'1/6',1);if(aGmf)add('gmother_f',fr(1,6*ng),ng>1?'1/6 dibagi rata dua nenek':'1/6',1)}
- if(son===0&&dau>0)add('dau',dau===1?fr(1,2):fr(2,3),dau===1?'1/2 (anak perempuan tunggal)':'2/3 (dua anak perempuan atau lebih, dibagi rata)',1);
- if(aGdau>0&&aGson===0){
-  if(dau===0)add('gdau',aGdau===1?fr(1,2):fr(2,3),aGdau===1?'1/2 (cucu perempuan tunggal)':'2/3 dibagi rata',1);
-  else if(dau===1)add('gdau',fr(1,6),'1/6 penyempurna 2/3 bersama satu anak perempuan',1)}
- const compete=aGf>0&&(aFbro+aFsis+aPbro+aPsis)>0;
- if(father>0&&desc)add('father',fr(1,6),'1/6 karena ada keturunan',1);
- if(aGf>0&&!compete&&desc)add('gfather',fr(1,6),'1/6 karena ada keturunan',1);
- if(aMbro+aMsis>0){const tot=aMbro+aMsis===1?fr(1,6):fr(1,3);
-  const w=aMbro+aMsis===1?'1/6 (saudara seibu tunggal)':'1/3 dibagi rata (laki-laki dan perempuan sama)';
-  add('mbro',tot.mul(fr(aMbro,aMbro+aMsis)),aMbro?w:'',1);add('msis',tot.mul(fr(aMsis,aMbro+aMsis)),aMsis?w:'',1)}
- if(!compete){
-  if(aFsis>0&&aFbro===0&&!femaleDesc)add('fsis',aFsis===1?fr(1,2):fr(2,3),aFsis===1?'1/2 (saudari sekandung tunggal)':'2/3 dibagi rata',1);
-  if(aPsis>0&&aPbro===0&&!psisMG){
-   if(aFsis===0)add('psis',aPsis===1?fr(1,2):fr(2,3),aPsis===1?'1/2 (saudari seayah tunggal)':'2/3 dibagi rata',1);
-   else if(aFsis===1)add('psis',fr(1,6),'1/6 penyempurna 2/3 bersama satu saudari sekandung',1)}}
- const sumNow=()=>Object.values(sh).reduce((a,b)=>a.add(b),Z0);
- const split=(kM,kF,cM,cF,tot,w)=>{const u=2*cM+cF;if(u===0)return;if(cM)add(kM,tot.mul(fr(2*cM,u)),w);if(cF)add(kF,tot.mul(fr(cF,u)),w)};
- let akd=false,done=false;
-
- // ---- Kakek bersama saudara (muqasamah, pendapat Zaid bin Tsabit)
- if(compete){
-  if(husband>0&&mother>0&&aFsis===1&&aFbro===0&&aPbro===0&&aPsis===0&&!desc){
-   akd=true;sh.husband=fr(9,27);sh.mother=fr(6,27);add('gfather',fr(8,27),'kasus Akdariyyah: bagian kakek dan saudari digabung lalu dibagi 2:1');add('fsis',fr(4,27),'kasus Akdariyyah');done=true;
-   notes.push('Kasus Akdariyyah: suami, ibu, kakek, dan satu saudari sekandung. Suami 1/3, ibu 2/9, kakek 8/27, saudari 4/27.')}
-  else{
-   const R=fr(1).sub(sumNow());const units=2*(aFbro+aPbro)+aFsis+aPsis;
-   let gf,S;
-   if(R.cmp(fr(1,6))<=0){gf=fr(1,6);S=Z0}
-   else{const o2=R.div(fr(3)),o3=R.mul(fr(2,2+units));gf=fr(1,6);let best='1/6 dari seluruh harta';
-    if(o2.cmp(gf)>0){gf=o2;best='1/3 dari sisa'}if(o3.cmp(gf)>0){gf=o3;best='muqasamah (berbagi dengan saudara, laki-laki dua kali perempuan)'}
-    S=R.sub(gf);add('gfather',gf,'pilihan terbaik bagi kakek: '+best)}
-   if(R.cmp(fr(1,6))<=0)add('gfather',gf,'1/6');
-   const fu=2*aFbro+aFsis,pu=2*aPbro+aPsis;
-   if(S.n>0){
-    if(fu>0){let fs=S,ex=Z0;
-     if(aFbro===0&&!femaleDesc){const cap=aFsis===1?fr(1,2):fr(2,3);if(fs.cmp(cap)>0){ex=fs.sub(cap);fs=cap}}
-     split('fbro','fsis',aFbro,aFsis,fs,'ashabah bersama kakek, sisa setelah bagian kakek');
-     if(ex.n>0){if(pu>0)split('pbro','psis',aPbro,aPsis,ex,'sisa dari saudara sekandung');else add('gfather',ex,'sisa')}}
-    else split('pbro','psis',aPbro,aPsis,S,'ashabah bersama kakek, sisa setelah bagian kakek')}
-   notes.push('Kakek bersama saudara: dihitung dengan cara Zaid bin Tsabit (kakek mengambil yang terbaik dari 1/6 harta, 1/3 sisa, atau muqasamah). Sebagian ulama dan Kompilasi Hukum Islam bisa berbeda; konsultasikan dengan ahlinya.');
-   done=true}
- }
-
- // ---- Ashabah (sisa)
- let baitul=false,raddInfo=null,aulInfo=null;
- if(!done){
-  let total=sumNow();
-  if(total.cmp(fr(1))<=0){
-   const rem=fr(1).sub(total);
-   if(rem.n>0){
-    const w='ashabah (menerima sisa)';let t=false;
-    if(son>0){split('son','dau',son,dau,rem,'ashabah: laki-laki mendapat dua kali bagian perempuan');t=true}
-    else if(aGson>0){split('gson','gdau',aGson,aGdau,rem,'ashabah: laki-laki mendapat dua kali bagian perempuan');t=true}
-    else if(father>0){add('father',rem,desc?'ditambah sisa sebagai ashabah':w);t=true}
-    else if(aGf>0){add('gfather',rem,desc?'ditambah sisa sebagai ashabah':w);t=true}
-    else if(aFbro>0){split('fbro','fsis',aFbro,aFsis,rem,'ashabah: laki-laki mendapat dua kali bagian perempuan');t=true}
-    else if(fsisMG){add('fsis',rem,'ashabah ma\'al ghair (bersama anak/cucu perempuan)');t=true}
-    else if(aPbro>0){split('pbro','psis',aPbro,aPsis,rem,'ashabah: laki-laki mendapat dua kali bagian perempuan');t=true}
-    else if(psisMG){add('psis',rem,'ashabah ma\'al ghair (bersama anak/cucu perempuan)');t=true}
-    else{for(const k of ['fbro_son','pbro_son','funcle','puncle','fcousin','pcousin'])if(cnt[k]>0){add(k,rem,w+(cnt[k]>1?', dibagi rata':''));t=true;break}}
-    if(!t){
-     // radd
-     const cand=[...fardKeys].filter(k=>k!=='husband'&&k!=='wife'&&sh[k]);
-     if(cand.length){const X=cand.reduce((a,k)=>a.add(sh[k]),Z0);raddInfo={rem};
-      for(const k of cand){add(k,rem.mul(sh[k]).div(X),'')}
-      for(const k of cand)(why[k]=why[k]||[]).push('mendapat tambahan dari radd (pengembalian sisa)');
-      notes.push('Radd: harta masih bersisa dan tidak ada ashabah, sehingga sisa dikembalikan kepada ahli waris penerima bagian pasti (selain suami/istri) sesuai perbandingan bagian mereka.')}
-     else if(husband>0||wife>0){add(husband>0?'husband':'wife',rem,'menerima sisa (radd kepada pasangan, karena tidak ada ahli waris lain)');
-      notes.push('Tidak ada ahli waris lain selain pasangan, sisa dikembalikan kepada suami/istri. Pendapat ulama terdahulu menyerahkannya ke Baitul Mal; di Indonesia umumnya mengikuti radd.')}
-     else{baitul=true}}
-   }}
- }
- let tot=sumNow();
- if(tot.cmp(fr(1))>0){aulInfo=true;const T=tot;for(const k of Object.keys(sh))sh[k]=sh[k].div(T);
-  notes.push('Masalah ‘aul: jumlah bagian pasti melebihi harta (total '+T+' dari harta), sehingga semua bagian dikecilkan secara proporsional.')}
- if(!Object.keys(sh).length)baitul=true;
- const rows=[];
- for(const k of FARAID_URUT){if(!sh[k]||sh[k].n===0)continue;
-  rows.push({k,nama:FARAID_NAMA[k],count:cnt[k],share:sh[k],per:sh[k].div(fr(cnt[k])),why:(why[k]||[]).filter(Boolean).join('; ')})}
- for(const k of FARAID_URUT)if(cnt[k]>0&&(!sh[k]||sh[k].n===0)&&!B.find(x=>x.k===k))
-  B.push({k,w:['fbro_son','pbro_son','funcle','puncle','fcousin','pcousin'].includes(k)?'terhalang ashabah yang lebih dekat (anak, ayah, kakek, saudara, atau kerabat yang lebih dekat)':'tidak mendapat bagian karena harta sudah habis dibagi ahli waris yang lebih berhak'});
- const blocked=B.map(x=>({k:x.k,nama:FARAID_NAMA[x.k],count:cnt[x.k],w:x.w}));
- if(baitul&&!rows.length)notes.push('Tidak ada ahli waris dari daftar ini. Harta menjadi urusan Baitul Mal/ahli waris dzawil arham; konsultasikan dengan ulama atau Pengadilan Agama.');
- return{rows,blocked,notes,akd,total:rows.reduce((a,r)=>a.add(r.share),Z0),baitul,aul:!!aulInfo};
-}
-
-return{faraid,fr,NAMA:FARAID_NAMA};})();
-
-(function(){const FD=FARAID,rpf=n=>rp(Math.round(n));
-const G=[['Keturunan',[['son','Anak laki-laki',30],['dau','Anak perempuan',30],['gson','Cucu laki-laki (anak dari anak laki-laki)',30],['gdau','Cucu perempuan (anak dari anak laki-laki)',30]]],
-['Orang tua, kakek, dan nenek',[['father','Ayah',1],['mother','Ibu',1],['gfather','Kakek (ayah dari ayah)',1],['gmother_m','Nenek (ibu dari ibu)',1],['gmother_f','Nenek (ibu dari ayah)',1]]],
-['Saudara',[['fbro','Saudara laki-laki sekandung',30],['fsis','Saudari sekandung',30],['pbro','Saudara laki-laki seayah',30],['psis','Saudari seayah',30],['mbro','Saudara laki-laki seibu',30],['msis','Saudari seibu',30]]]];
-const G2=['Kerabat lain (ashabah yang lebih jauh)',[['fbro_son','Anak laki-laki dari saudara sekandung',30],['pbro_son','Anak laki-laki dari saudara seayah',30],['funcle','Paman sekandung (saudara kandung ayah)',30],['puncle','Paman seayah (saudara seayah dari ayah)',30],['fcousin','Anak laki-laki dari paman sekandung',30],['pcousin','Anak laki-laki dari paman seayah',30]]];
-const V={};let sex='m';
-function row(k,l,mx){V[k]=V[k]||0;const d=document.createElement('div');d.className='fdr';d.dataset.k=k;
- d.innerHTML='<span></span><button type="button" aria-label="Kurangi">−</button><output>0</output><button type="button" aria-label="Tambah">+</button>';
- d.firstChild.textContent=l;const [m,o,p]=[d.children[1],d.children[2],d.children[3]];
- const sync=()=>{o.textContent=V[k];m.disabled=V[k]<=0;p.disabled=V[k]>=mx;d.classList.toggle('on',V[k]>0)};
- m.onclick=()=>{V[k]=Math.max(0,V[k]-1);sync();hide()};p.onclick=()=>{V[k]=Math.min(mx,V[k]+1);sync();hide()};sync();return d}
-function build(){const f=$('fdF');f.innerHTML='';
- const mk=(t,arr)=>{const h=document.createElement('div');h.className='fdg';h.textContent=t;f.appendChild(h);arr.forEach(a=>f.appendChild(row(...a)))};
- if(sex==='m'){V.husband=0;mk('Pasangan',[['wife','Istri (maksimal 4)',4]])}else{V.wife=0;mk('Pasangan',[['husband','Suami',1]])}
- G.forEach(g=>mk(g[0],g[1]));
- const dt=document.createElement('details');dt.innerHTML='<summary></summary>';dt.firstChild.textContent=G2[0]+' ▾';
- G2[1].forEach(a=>dt.appendChild(row(...a)));f.appendChild(dt)}
-function hide(){$('fdOut').hidden=true}
-function net(){const H=+$('fdH').value||0,U=+$('fdU').value||0,B=+$('fdB').value||0,W=+$('fdW').value||0;
- const bersih=Math.max(0,H-U-B),wmax=bersih/3,w=Math.min(W,wmax);return{H,U,B,W,bersih,w,capped:W>wmax+0.5,waris:Math.max(0,bersih-w)}}
-function inf(){const n=net();$('fdN').textContent=n.H?('Harta bersih: '+rpf(n.bersih)+(n.capped?'. Wasiat dibatasi 1/3 ('+rpf(n.w)+') kecuali disetujui seluruh ahli waris':n.w?'. Wasiat: '+rpf(n.w):'')+'. Dibagi kepada ahli waris: '+rpf(n.waris)+'.'):'';hide()}
-['fdH','fdU','fdB','fdW'].forEach(i=>$(i).addEventListener('input',inf));
-$('fdG').onclick=e=>{const b=e.target.closest('button');if(!b)return;sex=b.dataset.g;[...$('fdG').children].forEach(x=>x.classList.toggle('on',x===b));build();hide()};
-const pct=v=>(v*100).toFixed(2).replace(/\.?0+$/,'')+'%';
-let lastText='';
-function hitung(){const n=net();const r=FD.faraid(V);const o=$('fdOut');const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
- let h='<h2>Hasil pembagian</h2>';let tx='Hasil pembagian waris (faraid)\n';
- if(n.H)h+='<p class="note" style="margin:0">Harta yang dibagi: <b>'+rpf(n.waris)+'</b></p>';
- if(!r.rows.length){h+='<div class="fdk">'+esc(Object.keys(V).some(k=>V[k]>0)?(r.notes[0]||'Tidak ada ahli waris yang berhak.'):'Pilih ahli waris yang masih hidup terlebih dahulu.')+'</div>';o.innerHTML=h;o.hidden=false;return}
- for(const x of r.rows){const tot=n.waris*x.share.v,per=tot/x.count;
-  h+='<div class="fdo"><div class="t"><b>'+esc(x.nama)+(x.count>1?' ('+x.count+' orang)':'')+'</b><span class="fx">'+x.share+'</span></div>';
-  h+='<div class="rp">'+pct(x.share.v)+(n.H?' · total <b>'+rpf(tot)+'</b>'+(x.count>1?' · per orang <b>'+rpf(per)+'</b>':''):'')+'</div>';
-  if(x.why)h+='<small>'+esc(x.why)+'</small>';h+='</div>';
-  tx+='\n- '+x.nama+(x.count>1?' ('+x.count+' orang)':'')+': '+x.share+' ('+pct(x.share.v)+')'+(n.H?' = '+rpf(tot)+(x.count>1?', per orang '+rpf(per):''):'')}
- if(r.blocked.length){h+='<div class="fdg">Tidak mendapat bagian</div>';tx+='\n\nTidak mendapat bagian:';
-  for(const b of r.blocked){h+='<p class="fdb"><b>'+esc(b.nama)+(b.count>1?' ('+b.count+')':'')+'</b>: '+esc(b.w)+'.</p>';tx+='\n- '+b.nama+': '+b.w}}
- for(const t of r.notes)h+='<div class="fdk">'+esc(t)+'</div>';
- if(n.capped)h+='<div class="fdk">Wasiat melebihi 1/3 harta bersih, sehingga dihitung hanya 1/3. Kelebihannya hanya sah bila seluruh ahli waris menyetujui.</div>';
- h+='<div class="fdk">Alat ini belum mencakup: dzawil arham, anak angkat dan wasiat wajibah, ahli waris berbeda agama, janin, orang hilang (mafqud), dan harta bersama (gono-gini) yang harus dipisahkan lebih dulu. Hasil ini bukan fatwa atau putusan hukum.</div>';
- h+='<p class="fn">'+FN+'</p>';
- h+='<button class="btn sc" id="fdCp" type="button">Salin hasil</button>';
- o.innerHTML=h;o.hidden=false;lastText=tx+'\n\n(Hitungan bantu, bukan fatwa)';
- $('fdCp').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('fdCp').textContent='Tersalin'}catch(e){$('fdCp').textContent='Gagal menyalin'}setTimeout(()=>{const b=$('fdCp');if(b)b.textContent='Salin hasil'},1800)};
- o.scrollIntoView({behavior:'smooth',block:'start'})}
-$('fdGo').onclick=hitung;
-$('fdRs').onclick=()=>{Object.keys(V).forEach(k=>V[k]=0);['fdH','fdU','fdB','fdW'].forEach(i=>$(i).value='');build();inf()};
-window.__faraid=FD;build();inf()})();
-
 (function(){
-const SUB=['shalat','jadwal','pelajari','quran','faraid','ilmu'];
-const NAME={beranda:'Beranda',lainnya:'Lainnya',hitung:'Hitung zakat',jbayar:'Bayar zakat',shalat:'Jadwal shalat',jadwal:'Jadwal Jum’at',pelajari:'Pelajari zakat',quran:'Al-Qur’an',faraid:'Hitung waris',ilmu:'Pusat ilmu faraid'};
+const SUB=['shalat','jadwal','pelajari','quran'];
+const NAME={beranda:'Beranda',lainnya:'Lainnya',hitung:'Hitung zakat',jbayar:'Bayar zakat',shalat:'Jadwal shalat',jadwal:'Jadwal Jum’at',pelajari:'Pelajari zakat',quran:'Al-Qur’an'};
 const base=go;let hs=['beranda'],idx=0,cur='beranda';
 try{history.replaceState({t:'beranda',i:0,v:0},'')}catch(e){}
 const push=(t,v)=>{hs=hs.slice(0,idx+1);hs.push(t);idx=hs.length-1;try{history.pushState({t,i:idx,v:v||0},'')}catch(e){}};
@@ -955,67 +713,9 @@ $('qback').onclick=()=>{if(history.state&&history.state.v)history.back();else{$(
 label();
 })();
 
-const FN='Hasil perhitungan hanya sebagai pengantar. Disarankan berkonsultasi dengan ahli faraid.';
-const FCH=[
-{t:'Pengertian dan kedudukan ilmu faraid',q:['4:11','4:7'],b:`<p>Faraid adalah bentuk jamak dari <i>faridhah</i>, yaitu bagian yang telah ditentukan bagi ahli waris. Ilmu faraid membahas siapa yang berhak mewarisi, siapa yang terhalang, dan berapa bagian masing-masing.</p><p>Rincian bagiannya ditetapkan langsung oleh Allah dalam Al-Qur’an, sehingga menjadi ketentuan yang wajib dijaga, bukan sekadar kesepakatan keluarga. Ayat berikut ditutup dengan penegasan bahwa itu adalah ketetapan dari Allah.</p><p>Ayat lain menegaskan bahwa laki-laki dan perempuan sama-sama memiliki hak bagian dari harta peninggalan (QS. An-Nisa’: 7), yang dimuat di bawah.</p>`},
-{t:'Dalil warisan dalam Al-Qur’an dan hadis',q:['4:11','4:12','4:176','4:13','4:14'],h:[['Berikanlah bagian-bagian (faraid) kepada yang berhak menerimanya, maka sisanya untuk laki-laki yang paling dekat nasabnya.','HR. Bukhari dan Muslim, dari Ibnu Abbas','Shahih (muttafaq ‘alaih)']],b:`<p>Tiga ayat utama: <b>QS. An-Nisa’ ayat 11</b> (bagian anak, ayah, dan ibu), <b>ayat 12</b> (bagian suami, istri, dan saudara seibu), serta <b>ayat 176</b> (bagian saudara kandung dalam keadaan <i>kalalah</i>).</p><p>Dua ayat sesudahnya (<b>ayat 13–14</b>) menegaskan bahwa ketentuan bagian tersebut adalah batas-batas Allah, disertai janji bagi yang menaatinya dan ancaman bagi yang melanggarnya.</p>`},
-{t:'Sebab-sebab mendapatkan warisan',h:[['Wala’ itu hanyalah bagi orang yang memerdekakan.','HR. Bukhari dan Muslim, dari Aisyah','Shahih (muttafaq ‘alaih)']],b:`<p>Para ulama menyebutkan tiga sebab:</p><ol class="fl"><li><b>Nasab</b>, yaitu hubungan kekerabatan.</li><li><b>Pernikahan yang sah</b> antara suami dan istri.</li><li><b>Wala’</b>, yaitu hubungan karena memerdekakan budak. Praktiknya hampir tidak ditemui pada masa kini.</li></ol>`},
-{t:'Syarat dan rukun waris',h:[['Orang muslim tidak mewarisi orang kafir, dan orang kafir tidak mewarisi orang muslim.','HR. Bukhari dan Muslim, dari Usamah bin Zaid','Shahih (muttafaq ‘alaih)'],['Pembunuh tidak mewarisi.','HR. At-Tirmidzi dan Ibnu Majah, dari Abu Hurairah','Sanadnya dibahas ulama; maknanya dipegang jumhur ulama']],b:`<p><b>Rukun waris</b>: (1) pewaris (yang meninggal), (2) ahli waris, dan (3) harta warisan.</p><p><b>Syarat</b>: pewaris benar-benar telah wafat, ahli waris masih hidup saat itu, dan hubungan keduanya diketahui.</p><p><b>Penghalang</b> yang disebut ulama: perbedaan agama, perbudakan, dan pembunuhan yang disengaja terhadap pewaris. Rincian penghalang pembunuhan berbeda-beda antar mazhab, jadi rujuk ahli untuk kasus nyata.</p>`},
-{t:'Golongan ahli waris',b:`<p>Dalam daftar klasik terdapat <b>15 ahli waris laki-laki</b>: anak laki-laki, cucu laki-laki dari anak laki-laki, ayah, kakek, saudara kandung, saudara seayah, saudara seibu, anak laki-laki saudara kandung, anak laki-laki saudara seayah, paman kandung, paman seayah, anak laki-laki paman kandung, anak laki-laki paman seayah, suami, dan yang memerdekakan budak.</p><p>Dan <b>10 ahli waris perempuan</b>: anak perempuan, cucu perempuan dari anak laki-laki, ibu, nenek (dari ibu dan dari ayah), saudari kandung, saudari seayah, saudari seibu, istri, dan yang memerdekakan budak perempuan.</p><p class="note">Kerabat di luar daftar ini (<i>dzawil arham</i>) dibahas tersendiri oleh para ulama.</p>`},
-{t:'Ashabul furudh',q:['4:12'],c:1,b:`<p><i>Ashabul furudh</i> adalah ahli waris yang bagiannya ditentukan. Ada enam bagian: <b>1/2, 1/4, 1/8, 2/3, 1/3, dan 1/6</b>.</p><ul class="fl"><li><b>Suami</b>: 1/2 bila pewaris tidak punya anak atau cucu, 1/4 bila punya.</li><li><b>Istri</b>: 1/4 bila tidak ada anak atau cucu, 1/8 bila ada. Bagian ini dibagi rata bila istri lebih dari satu.</li><li><b>Ibu</b>: 1/6 bila ada anak atau cucu, atau ada dua saudara atau lebih; selain itu 1/3.</li><li><b>Saudara seibu</b>: 1/6 bila seorang, 1/3 bila dua orang atau lebih, dibagi rata.</li></ul>`},
-{t:'Ashabah',q:['4:11'],h:[['Berikanlah bagian-bagian (faraid) kepada yang berhak menerimanya, maka sisanya untuk laki-laki yang paling dekat nasabnya.','HR. Bukhari dan Muslim, dari Ibnu Abbas','Shahih (muttafaq ‘alaih)']],c:1,b:`<p><i>Ashabah</i> adalah ahli waris yang menerima <b>sisa</b> setelah ashabul furudh mengambil bagiannya, dan menerima seluruhnya bila tidak ada ashabul furudh.</p><ul class="fl"><li><b>Bi nafsih</b>: dengan dirinya sendiri, misalnya anak laki-laki, ayah, saudara kandung.</li><li><b>Bil ghair</b>: bersama saudara laki-lakinya, misalnya anak perempuan bersama anak laki-laki dengan perbandingan 2 : 1.</li><li><b>Ma’al ghair</b>: bersama ahli waris lain, misalnya saudari kandung bersama anak perempuan.</li></ul><p>Yang lebih dekat didahulukan: arah anak, lalu arah ayah, lalu arah saudara, lalu arah paman.</p>`},
-{t:'Hijab dan mahjub',b:`<p><i>Hijab</i> adalah terhalangnya ahli waris oleh ahli waris lain. Yang terhalang disebut <i>mahjub</i>.</p><ul class="fl"><li><b>Hijab hirman</b> (terhalang seluruhnya): cucu laki-laki terhalang oleh anak laki-laki; kakek oleh ayah; nenek oleh ibu; saudara kandung oleh anak laki-laki atau ayah; saudara seibu oleh anak, cucu, ayah, atau kakek.</li><li><b>Hijab nuqshan</b> (bagian berkurang): suami dari 1/2 menjadi 1/4, istri dari 1/4 menjadi 1/8, ibu dari 1/3 menjadi 1/6 karena adanya anak.</li></ul><p class="note">Pembagian kakek bersama saudara adalah pembahasan yang diperselisihkan ulama. Rujuklah ahli faraid.</p>`},
-{t:'Bagian-bagian ahli waris (ringkasan)',q:['4:11','4:12','4:176'],c:1,b:`<div class="ft"><table><thead><tr><th>Ahli waris</th><th>Bagian</th></tr></thead><tbody>
-<tr><td>Suami</td><td>1/2; 1/4 bila ada anak atau cucu</td></tr>
-<tr><td>Istri</td><td>1/4; 1/8 bila ada anak atau cucu</td></tr>
-<tr><td>Anak perempuan</td><td>1/2 (seorang); 2/3 (dua atau lebih); bersama anak laki-laki menjadi ashabah 2 : 1</td></tr>
-<tr><td>Ayah</td><td>1/6 bila ada anak laki-laki; 1/6 ditambah sisa bila hanya ada anak perempuan; ashabah bila tidak ada anak</td></tr>
-<tr><td>Ibu</td><td>1/6 bila ada anak atau dua saudara atau lebih; selain itu 1/3</td></tr>
-<tr><td>Saudari kandung</td><td>1/2 (seorang); 2/3 (dua atau lebih) bila tidak ada anak dan ayah</td></tr>
-<tr><td>Saudara seibu</td><td>1/6 (seorang); 1/3 (dua atau lebih)</td></tr></tbody></table></div><p class="note">Ringkasan ini belum memuat seluruh kondisi (cucu, nenek, saudara seayah, dan lainnya). Untuk kasus nyata, rujuk ahli faraid.</p>`},
-{t:'Asal masalah dan perhitungan warisan',q:['4:12'],h:[['Sesungguhnya Allah telah memberikan kepada setiap yang berhak haknya masing-masing, maka tidak ada wasiat bagi ahli waris.','HR. Abu Dawud, At-Tirmidzi, dan Ibnu Majah, dari Abu Umamah','Hasan shahih menurut At-Tirmidzi'],['Wasiat sepertiga, dan sepertiga itu sudah banyak.','HR. Bukhari dan Muslim, dari Sa’d bin Abi Waqqash','Shahih (muttafaq ‘alaih)']],c:1,b:`<p>Sebelum harta dibagi, didahulukan: biaya pengurusan jenazah, pelunasan utang, lalu wasiat yang tidak melebihi sepertiga untuk selain ahli waris.</p><p><b>Asal masalah</b> adalah bilangan terkecil yang bisa dibagi oleh seluruh penyebut bagian ahli waris. Yang lazim: 2, 3, 4, 6, 8, 12, dan 24.</p><ol class="fl"><li>Tentukan ahli waris dan bagiannya.</li><li>Tentukan asal masalah (KPK penyebut).</li><li>Hitung saham tiap ahli waris = bagian × asal masalah.</li><li>Nilai tiap saham = harta bersih ÷ asal masalah (atau jumlah saham bila ada aul atau radd).</li></ol>`},
-{t:'Aul dan radd',c:1,b:`<p><b>Aul</b> terjadi bila jumlah saham melebihi asal masalah. Asal masalah dinaikkan sehingga bagian setiap ahli waris berkurang dengan perbandingan yang sama. Misalnya asal masalah 6 dapat naik menjadi 7, 8, 9, atau 10; asal masalah 12 menjadi 13, 15, atau 17; asal masalah 24 menjadi 27.</p><p><b>Radd</b> terjadi bila masih ada sisa dan tidak ada ashabah. Sisa dikembalikan kepada ashabul furudh sesuai perbandingan bagiannya.</p><p class="note">Ulama berbeda pendapat tentang radd dan siapa yang menerimanya (termasuk suami atau istri). Sebagian menyerahkan sisa ke baitul mal. Rujuklah ahli faraid dan ketentuan setempat.</p>`},
-{t:'Contoh kasus pembagian warisan',c:1,b:`<p><b>Kasus 1.</b> Pewaris laki-laki wafat dengan istri, satu anak laki-laki, dan satu anak perempuan. Harta bersih Rp240 juta. Istri 1/8 (asal masalah 24 = 3 saham) = <b>Rp30 juta</b>. Sisa 21 saham dibagi 2 : 1: anak laki-laki 14 saham = <b>Rp140 juta</b>, anak perempuan 7 saham = <b>Rp70 juta</b>.</p><p><b>Kasus 2 (aul).</b> Pewaris perempuan wafat dengan suami dan dua saudari kandung. Harta bersih Rp210 juta. Suami 1/2 = 3 saham, dua saudari 2/3 = 4 saham, total 7 saham dari asal masalah 6, sehingga menjadi 7. Suami 3/7 = <b>Rp90 juta</b>, dua saudari 4/7 = <b>Rp120 juta</b> (masing-masing Rp60 juta).</p><p><b>Kasus 3 (radd).</b> Pewaris wafat dengan ibu dan satu anak perempuan, tanpa ahli waris lain. Harta bersih Rp120 juta. Ibu 1/6 = 1 saham, anak perempuan 1/2 = 3 saham, jumlah 4 dari asal masalah 6, ada sisa. Dengan radd, penyebut menjadi 4: ibu 1/4 = <b>Rp30 juta</b>, anak perempuan 3/4 = <b>Rp90 juta</b>.</p>`}
-];
-const FKB=[['Matan Ar-Rahabiyyah','Imam Muhammad bin Ali ar-Rahabi'],['Al-Faraidh As-Sirajiyyah','Imam as-Sajawandi'],['Al-Muwatta’, Kitab al-Fara’id','Imam Malik'],['Minhaj ath-Thalibin','Imam an-Nawawi']];
-let FP=[];try{FP=JSON.parse(localStorage.getItem('zakat-fprog')||'[]')}catch(e){}
-const fpSave=()=>{try{localStorage.setItem('zakat-fprog',JSON.stringify(FP))}catch(e){}};
-const fnp=()=>{const p=document.createElement('p');p.className='fn';p.textContent=FN;return p};
-function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
-function fToc(){const r=$('fToc');r.textContent='';
-const c1=mk('div','c');c1.appendChild(mk('h2','','Pusat ilmu faraid'));
-c1.appendChild(mk('p','note','Materi belajar warisan Islam dalam 12 bab. Buka satu per satu, lalu tandai selesai.'));
-const pg=mk('div','pgb');const bar=document.createElement('i');bar.style.width=Math.round(FP.length/FCH.length*100)+'%';pg.appendChild(bar);c1.appendChild(pg);
-c1.appendChild(mk('p','note',FP.length+' dari '+FCH.length+' bab selesai'));
-FCH.forEach((c,i)=>{const d=mk('div','mi');d.style.fontWeight='500';const l=mk('span');l.style.display='flex';l.style.alignItems='center';
-l.append(mk('span','ck'+(FP.includes(i)?' dn':''),FP.includes(i)?'\u2713':String(i+1)),mk('span','',c.t));d.append(l,mk('i','','\u203a'));d.onclick=()=>fOpen(i);c1.appendChild(d)});
-c1.appendChild(fnp());r.appendChild(c1);
-const c2=mk('div','c');c2.appendChild(mk('h2','','Rujukan kitab'));
-c2.appendChild(mk('p','note','Landasan utama: Al-Qur’an (QS. An-Nisa’ 7, 11, 12, 13–14, 176) dan hadis shahih. Kitab klasik untuk dipelajari lebih lanjut:'));
-const ul=mk('ul','fl');FKB.forEach(k=>{const li=mk('li');li.append(mk('b','',k[0]),document.createTextNode(' \u2014 '+k[1]));ul.appendChild(li)});c2.appendChild(ul);
-c2.appendChild(mk('p','note','Nomor halaman belum dicantumkan karena belum diverifikasi.'));
-const bt=mk('button','btn','Buka kalkulator faraid');bt.type='button';bt.onclick=()=>go('faraid');c2.appendChild(bt);c2.appendChild(fnp());r.appendChild(c2)}
 const OFF={"4:11": ["يُوْصِيْكُمُ اللّٰهُ فِيْٓ اَوْلَادِكُمْ لِلذَّكَرِ مِثْلُ حَظِّ الْاُنْثَيَيْنِ ۚ فَاِنْ كُنَّ نِسَاۤءً فَوْقَ اثْنَتَيْنِ فَلَهُنَّ ثُلُثَا مَا تَرَكَ ۚ وَاِنْ كَانَتْ وَاحِدَةً فَلَهَا النِّصْفُ ۗ وَلِاَبَوَيْهِ لِكُلِّ وَاحِدٍ مِّنْهُمَا السُّدُسُ مِمَّا تَرَكَ اِنْ كَانَ لَهٗ وَلَدٌ ۚ فَاِنْ لَّمْ يَكُنْ لَّهٗ وَلَدٌ وَّوَرِثَهٗٓ اَبَوٰهُ فَلِاُمِّهِ الثُّلُثُ ۚ فَاِنْ كَانَ لَهٗٓ اِخْوَةٌ فَلِاُمِّهِ السُّدُسُ مِنْۢ بَعْدِ وَصِيَّةٍ يُّوْصِيْ بِهَآ اَوْ دَيْنٍ ۗ اٰبَاۤؤُكُمْ وَاَبْنَاۤؤُكُمْ ۚ لَا تَدْرُوْنَ اَيُّهُمْ اَقْرَبُ لَكُمْ نَفْعًا ۗ فَرِيْضَةً مِّنَ اللّٰهِ ۗ اِنَّ اللّٰهَ كَانَ عَلِيْمًا حَكِيْمًا", "Allah mensyariatkan (mewajibkan) kepadamu tentang (pembagian warisan untuk) anak-anakmu, (yaitu) bagian seorang anak laki-laki sama dengan bagian dua orang anak perempuan. Jika anak itu semuanya perempuan yang jumlahnya lebih dari dua, bagian mereka dua pertiga dari harta yang ditinggalkan. Jika dia (anak perempuan) itu seorang saja, dia memperoleh setengah (harta yang ditinggalkan). Untuk kedua orang tua, bagian masing-masing seperenam dari harta yang ditinggalkan, jika dia (yang meninggal) mempunyai anak. Jika dia (yang meninggal) tidak mempunyai anak dan dia diwarisi oleh kedua orang tuanya (saja), ibunya mendapat sepertiga. Jika dia (yang meninggal) mempunyai beberapa saudara, ibunya mendapat seperenam. (Warisan tersebut dibagi) setelah (dipenuhi) wasiat yang dibuatnya atau (dan dilunasi) utangnya. (Tentang) orang tuamu dan anak-anakmu, kamu tidak mengetahui siapa di antara mereka yang lebih banyak manfaatnya bagimu. Ini adalah ketetapan Allah. Sesungguhnya Allah adalah Maha Mengetahui lagi Mahabijaksana."], "4:12": ["وَلَكُمْ نِصْفُ مَا تَرَكَ اَزْوَاجُكُمْ اِنْ لَّمْ يَكُنْ لَّهُنَّ وَلَدٌ ۚ فَاِنْ كَانَ لَهُنَّ وَلَدٌ فَلَكُمُ الرُّبُعُ مِمَّا تَرَكْنَ مِنْۢ بَعْدِ وَصِيَّةٍ يُّوْصِيْنَ بِهَآ اَوْ دَيْنٍ ۗ وَلَهُنَّ الرُّبُعُ مِمَّا تَرَكْتُمْ اِنْ لَّمْ يَكُنْ لَّكُمْ وَلَدٌ ۚ فَاِنْ كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ الثُّمُنُ مِمَّا تَرَكْتُمْ مِّنْۢ بَعْدِ وَصِيَّةٍ تُوْصُوْنَ بِهَآ اَوْ دَيْنٍ ۗ وَاِنْ كَانَ رَجُلٌ يُّوْرَثُ كَلٰلَةً اَوِ امْرَاَةٌ وَّلَهٗٓ اَخٌ اَوْ اُخْتٌ فَلِكُلِّ وَاحِدٍ مِّنْهُمَا السُّدُسُ ۚ فَاِنْ كَانُوْٓا اَكْثَرَ مِنْ ذٰلِكَ فَهُمْ شُرَكَاۤءُ فِى الثُّلُثِ مِنْۢ بَعْدِ وَصِيَّةٍ يُّوْصٰى بِهَآ اَوْ دَيْنٍ ۙ غَيْرَ مُضَاۤرٍّ ۚ وَصِيَّةً مِّنَ اللّٰهِ ۗ وَاللّٰهُ عَلِيْمٌ حَلِيْمٌ ۗ", "Bagimu (para suami) seperdua dari harta yang ditinggalkan oleh istri-istrimu, jika mereka tidak mempunyai anak. Jika mereka (istri-istrimu) itu mempunyai anak, kamu mendapat seperempat dari harta yang ditinggalkannya setelah (dipenuhi) wasiat yang mereka buat atau (dan setelah dibayar) utangnya. Bagi mereka (para istri) seperempat harta yang kamu tinggalkan jika kamu tidak mempunyai anak. Jika kamu mempunyai anak, bagi mereka (para istri) seperdelapan dari harta yang kamu tinggalkan (setelah dipenuhi) wasiat yang kamu buat atau (dan setelah dibayar) utang-utangmu. Jika seseorang, baik laki-laki maupun perempuan, meninggal dunia tanpa meninggalkan ayah dan anak, tetapi mempunyai seorang saudara laki-laki (seibu) atau seorang saudara perempuan (seibu), bagi masing-masing dari kedua jenis saudara itu seperenam harta. Akan tetapi, jika mereka (saudara-saudara seibu itu) lebih dari seorang, mereka bersama-sama dalam bagian yang sepertiga itu, setelah (dipenuhi wasiat) yang dibuatnya atau (dan setelah dibayar) utangnya dengan tidak menyusahkan (ahli waris). Demikianlah ketentuan Allah. Allah Maha Mengetahui lagi Maha Penyantun."], "4:176": ["يَسْتَفْتُوْنَكَ ۗ قُلِ اللّٰهُ يُفْتِيْكُمْ فِى الْكَلٰلَةِ ۗ اِنِ امْرُؤٌا هَلَكَ لَيْسَ لَهٗ وَلَدٌ وَّلَهٗٓ اُخْتٌ فَلَهَا نِصْفُ مَا تَرَكَ ۚ وَهُوَ يَرِثُهَآ اِنْ لَّمْ يَكُنْ لَّهَا وَلَدٌ ۚ فَاِنْ كَانَتَا اثْنَتَيْنِ فَلَهُمَا الثُّلُثٰنِ مِمَّا تَرَكَ ۗ وَاِنْ كَانُوْٓا اِخْوَةً رِّجَالًا وَّنِسَاۤءً فَلِلذَّكَرِ مِثْلُ حَظِّ الْاُنْثَيَيْنِ ۗ يُبَيِّنُ اللّٰهُ لَكُمْ اَنْ تَضِلُّوْا ۗ وَاللّٰهُ بِكُلِّ شَيْءٍ عَلِيْمٌࣖ", "Mereka meminta fatwa kepadamu (tentang kalālah). Katakanlah, “Allah memberi fatwa kepadamu tentang kalālah, (yaitu) jika seseorang meninggal dan dia tidak mempunyai anak, tetapi mempunyai seorang saudara perempuan, bagiannya (saudara perempuannya itu) seperdua dari harta yang ditinggalkannya. Adapun saudara laki-lakinya mewarisi (seluruh harta saudara perempuan) jika dia tidak mempunyai anak. Akan tetapi, jika saudara perempuan itu dua orang, bagi keduanya dua pertiga dari harta yang ditinggalkan. Jika mereka (ahli waris itu terdiri atas) beberapa saudara laki-laki dan perempuan, bagian seorang saudara laki-laki sama dengan bagian dua orang saudara perempuan. Allah menerangkan (hukum ini) kepadamu agar kamu tidak tersesat. Allah Maha Mengetahui segala sesuatu.”"], "9:34": ["يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوْٓا اِنَّ كَثِيْرًا مِّنَ الْاَحْبَارِ وَالرُّهْبَانِ لَيَأْكُلُوْنَ اَمْوَالَ النَّاسِ بِالْبَاطِلِ وَيَصُدُّوْنَ عَنْ سَبِيْلِ اللّٰهِ ۗوَالَّذِيْنَ يَكْنِزُوْنَ الذَّهَبَ وَالْفِضَّةَ وَلَا يُنْفِقُوْنَهَا فِيْ سَبِيْلِ اللّٰهِ ۙفَبَشِّرْهُمْ بِعَذَابٍ اَلِيْمٍۙ", "Wahai orang-orang yang beriman! Sesungguhnya banyak dari orang-orang alim dan rahib-rahib mereka benar-benar memakan harta orang dengan jalan yang batil, dan (mereka) menghalang-halangi (manusia) dari jalan Allah. Dan orang-orang yang menyimpan emas dan perak dan tidak menginfakkannya di jalan Allah, maka berikanlah kabar gembira kepada mereka, (bahwa mereka akan mendapat) azab yang pedih."], "6:141": ["وَهُوَ الَّذِيْٓ اَنْشَاَ جَنّٰتٍ مَّعْرُوْشٰتٍ وَّغَيْرَ مَعْرُوْشٰتٍ وَّالنَّخْلَ وَالزَّرْعَ مُخْتَلِفًا اُكُلُهٗ وَالزَّيْتُوْنَ وَالرُّمَّانَ مُتَشَابِهًا وَّغَيْرَ مُتَشَابِهٍۗ كُلُوْا مِنْ ثَمَرِهٖٓ اِذَآ اَثْمَرَ وَاٰتُوْا حَقَّهٗ يَوْمَ حَصَادِهٖۖ وَلَا تُسْرِفُوْا ۗاِنَّهٗ لَا يُحِبُّ الْمُسْرِفِيْنَۙ", "Dan Dialah yang menjadikan tanaman-tanaman yang merambat dan yang tidak merambat, pohon kurma, tanaman yang beraneka ragam rasanya, zaitun dan delima yang serupa (bentuk dan warnanya) dan tidak serupa (rasanya). Makanlah buahnya apabila ia berbuah dan berikanlah haknya (zakatnya) pada waktu memetik hasilnya, tapi janganlah berlebih-lebihan. Sesungguhnya Allah tidak menyukai orang-orang yang berlebihan."], "2:267": ["يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوْٓا اَنْفِقُوْا مِنْ طَيِّبٰتِ مَا كَسَبْتُمْ وَمِمَّآ اَخْرَجْنَا لَكُمْ مِّنَ الْاَرْضِ ۗ وَلَا تَيَمَّمُوا الْخَبِيْثَ مِنْهُ تُنْفِقُوْنَ وَلَسْتُمْ بِاٰخِذِيْهِ اِلَّآ اَنْ تُغْمِضُوْا فِيْهِ ۗ وَاعْلَمُوْٓا اَنَّ اللّٰهَ غَنِيٌّ حَمِيْدٌ", "Wahai orang-orang yang beriman, infakkanlah sebagian dari hasil usahamu yang baik-baik dan sebagian dari apa yang Kami keluarkan dari bumi untukmu. Janganlah kamu memilih yang buruk untuk kamu infakkan, padahal kamu tidak mau mengambilnya, kecuali dengan memicingkan mata (enggan) terhadapnya. Ketahuilah bahwa Allah Mahakaya lagi Maha Terpuji."]};
 const OFFN={"2": "Al-Baqarah", "4": "An-Nisa’", "6": "Al-An’am", "9": "At-Taubah"};
 function offShow(box,ref){const o=OFF[ref];if(!o)return false;const [sn,an]=ref.split(':');box.textContent='';const a=document.createElement('div');a.className='ar';a.textContent=o[0]+' \uFD3F'+AR(+an)+'\uFD3E';const t=document.createElement('div');t.className='tr';t.textContent=o[1];const m=document.createElement('small');m.textContent='QS. '+OFFN[sn]+' ayat '+an+' \u00b7 Teks: Mushaf Standar Indonesia \u00b7 Terjemah: Kemenag RI \u00b7 Tersimpan di aplikasi (tanpa internet)';box.append(a,t,m);return true}
-let FQP=null;
-function fqLoad(){return FQP||(FQP=qget('surah/4/editions/quran-uthmani,id.indonesian').then(d=>({ar:d[0].ayahs,id:d[1].ayahs})).catch(e=>{FQP=null;throw e}))}
-function fOpen(i){const c=FCH[i],r=$('fCh');$('fToc').hidden=true;r.hidden=false;r.textContent='';window.scrollTo(0,0);
-const card=mk('div','c');card.appendChild(mk('small','note','Bab '+(i+1)+' dari '+FCH.length));card.appendChild(mk('h2','',c.t));
-const body=mk('div');body.innerHTML=c.b;card.appendChild(body);
-(c.q||[]).forEach(ref=>{const n=+ref.split(':')[1],box=mk('div','dl');card.appendChild(box);
-const ld=()=>{if(offShow(box,'4:'+n))return;box.textContent='';box.appendChild(mk('small','','Memuat dalil QS. An-Nisa\u2019: '+n+'\u2026'));
-fqLoad().then(q=>{const a=q.ar.find(x=>x.numberInSurah===n),t=q.id.find(x=>x.numberInSurah===n);box.textContent='';
-box.append(mk('div','ar',a.text+' \uFD3F'+AR(n)+'\uFD3E'),mk('div','tr',t.text),mk('small','','QS. An-Nisa\u2019 ayat '+n+' \u00b7 Teks: Al-Quran Cloud (Utsmani) \u00b7 Terjemah: Kemenag RI'))}).catch(()=>{box.textContent='';if(offShow(box,'4:'+n))return;const rb=mk('button','btn','Coba muat lagi');rb.type='button';rb.onclick=ld;box.append(mk('div','tr','Teks ayat belum dapat dimuat. Periksa koneksi internet, lalu coba lagi.'),mk('small','','QS. An-Nisa\u2019 ayat '+n),rb)})};ld()});
-(c.h||[]).forEach(h=>{const box=mk('div','dl');box.append(mk('div','tr','\u201c'+h[0]+'\u201d'),mk('small','',h[1]+' \u00b7 Status: '+h[2]),mk('small','','Teks Arab belum ditampilkan karena belum diverifikasi.'));card.appendChild(box)});
-card.appendChild(fnp());r.appendChild(card);
-const nav=mk('div','fb');
-const b0=mk('button','btn sc','Daftar isi');b0.type='button';b0.onclick=()=>{r.hidden=true;$('fToc').hidden=false;fToc();window.scrollTo(0,0)};nav.appendChild(b0);
-if(i>0){const bp=mk('button','btn sc','Sebelumnya');bp.type='button';bp.onclick=()=>fOpen(i-1);nav.appendChild(bp)}
-const bn=mk('button','btn',i<FCH.length-1?'Selesai, lanjut':'Selesai');bn.type='button';bn.onclick=()=>{if(!FP.includes(i)){FP.push(i);fpSave()}if(i<FCH.length-1)fOpen(i+1);else b0.onclick()};nav.appendChild(bn);r.appendChild(nav);
-if(c.c){const cb=mk('button','btn sc','Buka kalkulator faraid');cb.type='button';cb.style.marginTop='10px';cb.onclick=()=>go('faraid');r.appendChild(cb)}}
-fToc();
-
 /* ===== Lima kategori zakat ===== */
 const ZKC={
 haul(st,today){if(!st)return{ok:null};const d=new Date(st+'T00:00:00'),t=today||new Date(),days=Math.floor((t-d)/864e5);return{ok:days>=354,days,due:new Date(d.getTime()+354*864e5)}},
