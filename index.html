@@ -291,6 +291,10 @@ nav button:active svg,nav button.on svg{animation:nk .45s ease both}
 <div class="mg">
 <button type="button" class="tl" data-go="shalat"><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Jadwal shalat</b><small>Waktu shalat dan arah kiblat</small></button>
 <button type="button" class="tl" data-go="jadwal"><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>Jadwal Jum’at</b><small>Khatib, imsakiyah, bulanan</small></button>
+<button type="button" class="tl" data-go="jadwal" data-open="tw"><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M5.6 5.6 7 7M3 12h2M19 12h2M17 7l1.4-1.4M8 16a5 5 0 1 1 8 0c-.8.8-1 1.4-1 2h-6c0-.6-.2-1.2-1-2Z"/><path d="M9 21h6"/></svg></span><b>Imam Tarawih</b><small>Jadwal imam setiap malam Ramadhan</small></button>
+<button type="button" class="tl" data-go="jadwal" data-open="itd"><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M4 4l2 2"/></svg></span><b>Imsakiyah Ramadhan</b><small>Jadwal imsak dan waktu shalat</small></button>
+<button type="button" class="tl" data-go="jadwal" data-open="btd"><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M7 14h3M7 17h3"/></svg></span><b>Jadwal Shalat Bulanan</b><small>Pilih bulan dan tahun</small></button>
+<button type="button" class="tl" data-go="jadwal" data-open="psd"><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h2M14 13h2M8 17h2"/></svg></span><b>Kalender Puasa Sunnah</b><small>Senin-Kamis, Ayyamul Bidh dan lainnya</small></button>
 <button type="button" class="tl" data-go="quran"><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M5 16a4 4 0 0 1 4-4h9"/></svg></span><b>Al-Qur’an</b><small>Baca surah dan terjemah</small></button>
 <button type="button" class="tl" data-go="pelajari"><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><b>Pelajari zakat</b><small>Jenis, penerima, tanya jawab</small></button>
 
@@ -396,14 +400,25 @@ nav button:active svg,nav button.on svg{animation:nk .45s ease both}
 <div class="res" id="jn2"></div>
 <div id="jl" style="margin-top:8px"></div>
 <p class="note">Sumber: jadwal Masjid At Tauhid d.h Nur Iman tahun 2026 dan 2027. Jadwal dapat berubah; ikuti pengumuman panitia.</p></div>
-<details class="c"><summary>Imam tarawih</summary>
+<details class="c" id="tw"><summary>Imam tarawih</summary>
 <div id="tw" class="note" style="margin-top:6px">Jadwal imam tarawih Ramadhan 1448 H akan diumumkan oleh panitia.</div></details>
-<details class="c"><summary>Imsakiyah Ramadhan 1448 H</summary>
+<details class="c" id="itd"><summary>Imsakiyah Ramadhan 1448 H</summary>
 <label>Tanggal 1 Ramadhan</label><input id="rs" type="date" value="2027-02-08">
 <p class="note">Perkiraan menurut kalender Muhammadiyah (KHGT). Pemerintah menetapkan lewat sidang isbat Kemenag, jadi ubah tanggal ini bila hasilnya berbeda.</p>
 <div class="tbw"><table id="it"></table></div>
 <p class="note">Imsak = 10 menit sebelum Subuh. *) Hanya bila Ramadhan genap 30 hari. Lokasi mengikuti menu Shalat.</p></details>
-<details class="c"><summary>Jadwal shalat bulanan</summary>
+<details class="c" id="psd"><summary>Kalender puasa sunnah</summary>
+<p class="note">Panduan tanggal puasa sunnah berdasarkan kalender Hijriah. Padanan tanggal Masehi mengikuti penetapan awal bulan Hijriah setempat dan dapat berbeda menurut hasil rukyat.</p>
+<div class="g">
+<div><b>Setiap pekan</b><p class="note">Senin dan Kamis.</p></div>
+<div><b>Ayyamul Bidh</b><p class="note">Tanggal 13, 14, dan 15 setiap bulan Hijriah (kecuali hari yang dilarang berpuasa).</p></div>
+<div><b>Asyura</b><p class="note">10 Muharram; dianjurkan bersama 9 atau 11 Muharram.</p></div>
+<div><b>Arafah</b><p class="note">9 Dzulhijjah bagi yang tidak sedang berhaji.</p></div>
+<div><b>Enam hari Syawal</b><p class="note">Enam hari pada bulan Syawal setelah Idulfitri.</p></div>
+<div><b>Puasa Dawud</b><p class="note">Sehari berpuasa dan sehari tidak, sepanjang tahun kecuali hari yang dilarang.</p></div>
+</div>
+<p class="note">Tidak berpuasa pada 1 Syawal, 10 Dzulhijjah, dan hari Tasyrik (11–13 Dzulhijjah). Penentuan tanggal Masehi perlu mengikuti kalender Hijriah resmi yang digunakan masjid.</p></details>
+<details class="c" id="btd"><summary>Jadwal shalat bulanan</summary>
 <div class="g"><div><label>Bulan</label><select id="bm"></select></div><div><label>Tahun</label><select id="by"></select></div></div>
 <div class="tbw"><table id="bt"></table></div></details>
 </section>
@@ -581,7 +596,7 @@ $('bm').onchange=renderMo;$('by').onchange=renderMo;$('rs').onchange=renderIm;
 renderKh();renderIm();renderMo();
 
 function go(t){const nv={beranda:'beranda',hitung:'zakat',jbayar:'zakat'}[t]||'lainnya';document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===nv));['beranda','hitung','jbayar','lainnya','shalat','jadwal','pelajari','quran'].forEach(k=>$(k).hidden=k!==t);window.scrollTo(0,0)}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go);if(b.dataset.open){const d=$(b.dataset.open);if(d){d.open=true;requestAnimationFrame(()=>d.scrollIntoView({behavior:'smooth',block:'start'}))}}});
 function nextJ(){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),r=kAll().find(r=>r.dt>=t0);return r?{dt:r.dt,x:r.n}:null}
 function renderBr(){const n=new Date(),hr=n.getHours();$('hgr').textContent=hr<11?'Selamat pagi':hr<15?'Selamat siang':hr<18?'Selamat sore':'Selamat malam';
 const nx=nextP(),df=Math.max(0,nx.t-n),h=Math.floor(df/36e5),m=Math.floor(df%36e5/6e4);
